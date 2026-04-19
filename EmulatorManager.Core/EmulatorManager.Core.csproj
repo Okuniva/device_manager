@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- net8.0 for the test project; net8.0-maccatalyst so Rider/MSBuild can
+         resolve the dependency when building the MAUI app in its platform context. -->
+    <TargetFrameworks>net9.0;net10.0-maccatalyst</TargetFrameworks>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>EmulatorManager</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Required for ObservableObject / ObservableProperty on AndroidDevice. -->
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.3.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AssemblyAttribute Include="System.Runtime.CompilerServices.InternalsVisibleToAttribute">
+      <_Parameter1>EmulatorManager.Tests</_Parameter1>
+    </AssemblyAttribute>
+  </ItemGroup>
+
+</Project>
